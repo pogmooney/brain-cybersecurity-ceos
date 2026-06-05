@@ -97,11 +97,6 @@ This application demonstrates:
 - [ ] Implement real-time data updates
 - [ ] Add authentication and user accounts
 
-## Master Seed
-
-```
-Athenas_Spartan_143
-```
 
 ## License
 
