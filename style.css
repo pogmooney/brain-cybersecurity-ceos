@@ -1,0 +1,262 @@
+/* 
+ * Brain Cybersecurity CEOs Mapping - Style Sheet
+ * Master Seed: Athenas_Spartan_143
+ */
+
+:root {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #111111;
+    --bg-tertiary: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --accent-cyan: #00d4ff;
+    --accent-magenta: #ff00ff;
+    --accent-amber: #ffaa00;
+    --border-color: #333333;
+    --brain-region-bg: #1a1a1a;
+    --ceo-bg: #1a1a1a;
+    --connection-color: #00d4ff;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-sans: 'Inter', sans-serif;
+    --shadow-depth: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+h1 {
+    font-family: var(--font-mono);
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-cyan);
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--accent-amber);
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 100px 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.brain-section, .ceo-section {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow-depth);
+}
+
+.brain-section h2, .ceo-section h2 {
+    font-family: var(--font-mono);
+    color: var(--accent-magenta);
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.brain-list, .ceo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.brain-item, .ceo-item {
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.brain-item {
+    color: var(--text-primary);
+    background-color: var(--brain-region-bg);
+}
+
+.brain-item:hover, .brain-item.active {
+    background-color: rgba(0, 212, 255, 0.1);
+    border-left-color: var(--accent-cyan);
+}
+
+.ceo-item {
+    color: var(--text-secondary);
+    background-color: var(--ceo-bg);
+}
+
+.ceo-item:hover, .ceo-item.active {
+    background-color: rgba(255, 0, 255, 0.1);
+    border-left-color: var(--accent-magenta);
+    color: var(--text-primary);
+}
+
+.connector {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.connection-count {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    color: var(--accent-cyan);
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.status {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    padding: 5px 10px;
+    background-color: rgba(255, 0, 255, 0.1);
+    border-radius: 4px;
+}
+
+.visualization {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow-depth);
+    margin-bottom: 40px;
+}
+
+.visualization h2 {
+    font-family: var(--font-mono);
+    color: var(--accent-cyan);
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.network {
+    height: 400px;
+    background-color: var(--bg-tertiary);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.network-canvas {
+    width: 100%;
+    height: 100%;
+}
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-cyan);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .connector {
+        order: 2;
+        margin: 20px 0;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .brain-list, .ceo-list {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 1.4rem;
+    }
+    
+    .stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .network {
+        height: 300px;
+    }
+}
